@@ -271,6 +271,8 @@ ipcMain.handle('openApp', (_e, url, title, id) => {
   w.webContents.setWindowOpenHandler(({ url: u }) => { if (/^https?:/.test(u)) shell.openExternal(u); return { action: 'deny' }; });
 });
 
+// taskbar identity: groups the window under one icon and lets a pinned shortcut keep the Hub's icon
+if (process.platform === 'win32') app.setAppUserModelId('ai.violinettech.violifusehub');
 app.whenReady().then(async () => {
   const h = await engine();
   win = new BrowserWindow({ width: 1240, height: 820, minWidth: 900, minHeight: 600, backgroundColor: '#070B24', icon: path.join(__dirname, 'icon.png'), title: 'Violifuse Hub', autoHideMenuBar: true,
