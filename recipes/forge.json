@@ -1,0 +1,84 @@
+{
+  "id": "forge",
+  "kind": "generator",
+  "status": "untested",
+  "python": "3.10",
+  "venv": {
+    "seed": true
+  },
+  "install": [
+    {
+      "pip": [
+        "setuptools<70",
+        "wheel"
+      ]
+    },
+    {
+      "pip": [
+        "--no-build-isolation",
+        "https://github.com/openai/CLIP/archive/d50d76daa670286dd6cacf3bcd80b5e4823fc8e1.zip"
+      ]
+    }
+  ],
+  "launch": {
+    "entry": "launch.py",
+    "args": [
+      "--port",
+      "{port}",
+      "--skip-python-version-check",
+      "--no-download-sd-model"
+    ],
+    "env": {
+      "STABLE_DIFFUSION_REPO": "https://github.com/w-e-w/stablediffusion.git"
+    },
+    "health": "/",
+    "ready_seconds": 1800
+  },
+  "models": {
+    "mode": "flags",
+    "flags": {
+      "checkpoints": "--ckpt-dir",
+      "loras": "--lora-dir",
+      "vae": "--vae-dir",
+      "embeddings": "--embeddings-dir"
+    },
+    "links": {
+      "checkpoints": "models/Stable-diffusion",
+      "loras": "models/Lora",
+      "vae": "models/VAE",
+      "embeddings": "embeddings"
+    }
+  },
+  "outputs": {
+    "mode": "junction",
+    "folder": "outputs"
+  },
+  "detect": {
+    "files": [
+      "launch.py",
+      "webui.py",
+      "modules",
+      "backend",
+      "modules_forge"
+    ]
+  },
+  "name": "Stable Diffusion WebUI Forge",
+  "blurb": "Automatic1111 rebuilt for speed and low memory, with Flux support.",
+  "repo": "https://github.com/lllyasviel/stable-diffusion-webui-forge",
+  "ref": "dfdcbab685e57677014f05a3309b48cc87383167",
+  "license": "AGPL-3.0",
+  "torch": {
+    "cuda": [
+      "torch==2.3.1",
+      "torchvision==0.18.1",
+      "--index-url",
+      "https://download.pytorch.org/whl/cu121"
+    ],
+    "cpu": [
+      "torch==2.3.1",
+      "torchvision==0.18.1",
+      "--index-url",
+      "https://download.pytorch.org/whl/cpu"
+    ]
+  }
+}

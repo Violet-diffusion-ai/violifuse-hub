@@ -1,0 +1,10 @@
+{
+  "id": "comfyui-zluda",
+  "kind": "generator",
+  "status": "unsupported",
+  "name": "ComfyUI-Zluda",
+  "blurb": "ComfyUI for AMD cards through ZLUDA.",
+  "repo": "https://github.com/patientx/ComfyUI-Zluda",
+  "license": "GPL-3.0",
+  "notes": "needs the ZLUDA launcher and the AMD HIP SDK, which the Hub does not install yet, and there is no AMD card here to prove it on."
+}

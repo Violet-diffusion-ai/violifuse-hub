@@ -1,0 +1,75 @@
+{
+  "id": "forge-classic",
+  "kind": "generator",
+  "status": "untested",
+  "name": "Forge Classic",
+  "blurb": "The original Forge kept working for SD 1.5 and SDXL.",
+  "repo": "https://github.com/Haoming02/sd-webui-forge-classic",
+  "ref": "9cedffaa4504c5ceb5b6c8ba38b5e1200a9194a0",
+  "license": "AGPL-3.0",
+  "python": "3.11",
+  "venv": {
+    "seed": true
+  },
+  "torch": {
+    "cuda": [
+      "torch==2.10.0",
+      "torchvision==0.25.0",
+      "--index-url",
+      "https://download.pytorch.org/whl/cu130"
+    ],
+    "cpu": [
+      "torch==2.10.0",
+      "torchvision==0.25.0",
+      "--index-url",
+      "https://download.pytorch.org/whl/cpu"
+    ]
+  },
+  "install": [
+    {
+      "pip": [
+        "setuptools==69.5.1",
+        "wheel"
+      ]
+    }
+  ],
+  "launch": {
+    "entry": "launch.py",
+    "args": [
+      "--port",
+      "{port}",
+      "--skip-python-version-check",
+      "--no-download-sd-model"
+    ],
+    "health": "/",
+    "ready_seconds": 1800
+  },
+  "models": {
+    "mode": "flags",
+    "flags": {
+      "checkpoints": "--ckpt-dir",
+      "loras": "--lora-dir",
+      "vae": "--vae-dir",
+      "embeddings": "--embeddings-dir"
+    },
+    "links": {
+      "checkpoints": "models/Stable-diffusion",
+      "loras": "models/Lora",
+      "vae": "models/VAE"
+    }
+  },
+  "outputs": {
+    "mode": "junction",
+    "folder": "output"
+  },
+  "detect": {
+    "files": [
+      "launch.py",
+      "webui.py",
+      "modules",
+      "ldm_patched",
+      "modules_forge",
+      "modules_forge/uv_hook.py"
+    ]
+  }
+}

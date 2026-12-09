@@ -1,0 +1,60 @@
+{
+  "id": "framepack-studio",
+  "kind": "generator",
+  "status": "untested",
+  "name": "FramePack Studio",
+  "blurb": "FramePack with queues, LoRAs and timestamped prompts. Downloads its models on first start.",
+  "repo": "https://github.com/FP-Studio/FramePack-Studio",
+  "ref": "b07b77a10bd7fcc79a3c9b88873cf0afb04177cf",
+  "license": "Apache-2.0",
+  "python": "3.10",
+  "torch": {
+    "cuda": [
+      "torch",
+      "torchvision",
+      "torchaudio",
+      "--index-url",
+      "https://download.pytorch.org/whl/cu126"
+    ],
+    "cpu": [
+      "torch",
+      "torchvision",
+      "torchaudio",
+      "--index-url",
+      "https://download.pytorch.org/whl/cpu"
+    ]
+  },
+  "install": [
+    {
+      "pip": [
+        "-r",
+        "requirements.txt"
+      ]
+    }
+  ],
+  "launch": {
+    "entry": "studio.py",
+    "args": [
+      "--server",
+      "127.0.0.1",
+      "--port",
+      "{port}"
+    ],
+    "health": "/",
+    "ready_seconds": 3600
+  },
+  "models": {
+    "mode": "none"
+  },
+  "outputs": {
+    "mode": "junction",
+    "folder": "outputs"
+  },
+  "detect": {
+    "files": [
+      "studio.py",
+      "diffusers_helper",
+      "modules"
+    ]
+  }
+}

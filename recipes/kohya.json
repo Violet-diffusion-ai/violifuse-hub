@@ -1,0 +1,58 @@
+{
+  "id": "kohya",
+  "kind": "trainer",
+  "status": "tested",
+  "name": "Kohya's GUI",
+  "blurb": "Train LoRAs, DreamBooth and fine-tunes.",
+  "repo": "https://github.com/bmaltais/kohya_ss",
+  "ref": "v26.0.0",
+  "license": "Apache-2.0",
+  "submodules": true,
+  "python": "3.11",
+  "torch": {
+    "cuda": [
+      "torch>=2.5.0",
+      "torchvision>=0.20.0",
+      "--index-url",
+      "https://download.pytorch.org/whl/cu128"
+    ],
+    "cpu": [
+      "torch>=2.5.0",
+      "torchvision>=0.20.0",
+      "--index-url",
+      "https://download.pytorch.org/whl/cpu"
+    ]
+  },
+  "install": [
+    {
+      "pip": [
+        "-r",
+        "pyproject.toml"
+      ]
+    }
+  ],
+  "launch": {
+    "entry": "kohya_gui.py",
+    "args": [
+      "--listen",
+      "127.0.0.1",
+      "--server_port",
+      "{port}",
+      "--headless"
+    ],
+    "health": "/",
+    "ready_seconds": 600
+  },
+  "models": {
+    "mode": "none"
+  },
+  "outputs": {
+    "mode": "none"
+  },
+  "detect": {
+    "files": [
+      "kohya_gui.py",
+      "sd-scripts"
+    ]
+  }
+}

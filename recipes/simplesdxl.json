@@ -1,0 +1,47 @@
+{
+  "id": "simplesdxl",
+  "kind": "generator",
+  "status": "untested",
+  "name": "SimpleSDXL",
+  "blurb": "A Fooocus-based interface for SDXL and Flux.",
+  "repo": "https://github.com/metercai/SimpleSDXL",
+  "ref": "40c0cbb8a2c96d39880026a049b581339bdf45df",
+  "license": "GPL-3.0",
+  "python": "3.10",
+  "venv": {
+    "seed": true
+  },
+  "torch": null,
+  "install": [
+    {
+      "pip": [
+        "fastapi==0.115.12"
+      ]
+    }
+  ],
+  "launch": {
+    "entry": "entry_with_update.py",
+    "args": [
+      "--listen",
+      "127.0.0.1",
+      "--port",
+      "{port}"
+    ],
+    "health": "/",
+    "ready_seconds": 1800
+  },
+  "models": {
+    "mode": "none"
+  },
+  "outputs": {
+    "mode": "junction",
+    "folder": "outputs"
+  },
+  "notes": "Installs its own packages on first start.",
+  "detect": {
+    "files": [
+      "entry_with_update.py",
+      "simplesdxl_log.md"
+    ]
+  }
+}

@@ -1,0 +1,162 @@
+{
+ "_source": "solar-vd/packs/comfyviolet-solar-violet/library.py (STABILITY and COMFY). Do not edit by hand; run tools/check-folder-map.py --write.",
+ "stability": {
+  "checkpoints": [
+   "StableDiffusion"
+  ],
+  "loras": [
+   "Lora",
+   "LyCORIS"
+  ],
+  "vae": [
+   "VAE"
+  ],
+  "vae_approx": [
+   "ApproxVAE"
+  ],
+  "text_encoders": [
+   "TextEncoders",
+   "CLIP"
+  ],
+  "clip": [
+   "CLIP",
+   "TextEncoders"
+  ],
+  "clip_vision": [
+   "ClipVision"
+  ],
+  "diffusion_models": [
+   "DiffusionModels"
+  ],
+  "unet": [
+   "DiffusionModels"
+  ],
+  "controlnet": [
+   "ControlNet",
+   "T2IAdapter"
+  ],
+  "embeddings": [
+   "Embeddings"
+  ],
+  "hypernetworks": [
+   "Hypernetwork"
+  ],
+  "upscale_models": [
+   "ESRGAN",
+   "RealESRGAN",
+   "SwinIR",
+   "BSRGAN",
+   "LDSR",
+   "ScuNET"
+  ],
+  "gligen": [
+   "GLIGEN"
+  ],
+  "diffusers": [
+   "Diffusers"
+  ],
+  "ipadapter": [
+   "IpAdapter",
+   "IpAdapters15",
+   "IpAdaptersXl"
+  ],
+  "style_models": [
+   "StyleModels"
+  ],
+  "model_patches": [
+   "ModelPatches"
+  ],
+  "sams": [
+   "Sams"
+  ],
+  "facerestore_models": [
+   "GFPGAN",
+   "Codeformer"
+  ],
+  "ultralytics": [
+   "Ultralytics"
+  ],
+  "ultralytics_bbox": [
+   "Ultralytics/bbox"
+  ],
+  "ultralytics_segm": [
+   "Ultralytics/segm"
+  ]
+ },
+ "comfy": {
+  "checkpoints": [
+   "checkpoints"
+  ],
+  "loras": [
+   "loras"
+  ],
+  "vae": [
+   "vae"
+  ],
+  "vae_approx": [
+   "vae_approx"
+  ],
+  "text_encoders": [
+   "text_encoders",
+   "clip"
+  ],
+  "clip": [
+   "clip",
+   "text_encoders"
+  ],
+  "clip_vision": [
+   "clip_vision"
+  ],
+  "diffusion_models": [
+   "diffusion_models",
+   "unet"
+  ],
+  "unet": [
+   "unet",
+   "diffusion_models"
+  ],
+  "controlnet": [
+   "controlnet",
+   "t2i_adapter"
+  ],
+  "embeddings": [
+   "embeddings"
+  ],
+  "hypernetworks": [
+   "hypernetworks"
+  ],
+  "upscale_models": [
+   "upscale_models"
+  ],
+  "gligen": [
+   "gligen"
+  ],
+  "diffusers": [
+   "diffusers"
+  ],
+  "ipadapter": [
+   "ipadapter"
+  ],
+  "style_models": [
+   "style_models"
+  ],
+  "model_patches": [
+   "model_patches"
+  ],
+  "sams": [
+   "sams"
+  ],
+  "facerestore_models": [
+   "facerestore_models"
+  ],
+  "ultralytics": [
+   "ultralytics"
+  ],
+  "ultralytics_bbox": [
+   "ultralytics/bbox"
+  ],
+  "ultralytics_segm": [
+   "ultralytics/segm"
+  ]
+ }
+}

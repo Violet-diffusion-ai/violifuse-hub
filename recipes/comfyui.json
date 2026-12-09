@@ -1,0 +1,31 @@
+{
+  "id": "comfyui",
+  "name": "ComfyUI",
+  "kind": "generator",
+  "status": "tested",
+  "blurb": "Node-based image and video generation.",
+  "repo": "https://github.com/comfyanonymous/ComfyUI",
+  "ref": "v0.42.5",
+  "license": "GPL-3.0",
+  "python": "3.12",
+  "torch": {
+    "cuda": ["torch", "torchvision", "torchaudio", "--index-url", "https://download.pytorch.org/whl/cu128"],
+    "cpu": ["torch", "torchvision", "torchaudio", "--index-url", "https://download.pytorch.org/whl/cpu"]
+  },
+  "install": [
+    { "pip": ["-r", "requirements.txt"] }
+  ],
+  "launch": {
+    "entry": "main.py",
+    "args": ["--listen", "127.0.0.1", "--port", "{port}"],
+    "cpu_args": ["--cpu"],
+    "health": "/system_stats",
+    "ready_seconds": 240
+  },
+  "models": {
+    "mode": "comfy-yaml", "flag": "--extra-model-paths-config",
+    "links": { "checkpoints": "models/checkpoints", "loras": "models/loras", "vae": "models/vae", "embeddings": "models/embeddings", "controlnet": "models/controlnet", "upscale_models": "models/upscale_models", "text_encoders": "models/text_encoders", "diffusion_models": "models/diffusion_models", "clip": "models/clip", "clip_vision": "models/clip_vision", "unet": "models/unet", "hypernetworks": "models/hypernetworks" }
+  },
+  "outputs": { "mode": "flag", "flag": "--output-directory" },
+  "detect": { "files": ["main.py", "comfy", "custom_nodes"] }
+}

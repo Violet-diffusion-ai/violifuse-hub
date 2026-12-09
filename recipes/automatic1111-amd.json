@@ -1,0 +1,72 @@
+{
+  "id": "automatic1111-amd",
+  "kind": "generator",
+  "status": "untested",
+  "python": "3.10",
+  "venv": {
+    "seed": true
+  },
+  "install": [
+    {
+      "pip": [
+        "setuptools<70",
+        "wheel"
+      ]
+    },
+    {
+      "pip": [
+        "--no-build-isolation",
+        "https://github.com/openai/CLIP/archive/d50d76daa670286dd6cacf3bcd80b5e4823fc8e1.zip"
+      ]
+    }
+  ],
+  "launch": {
+    "entry": "launch.py",
+    "args": [
+      "--port",
+      "{port}",
+      "--skip-python-version-check",
+      "--no-download-sd-model",
+      "--use-directml"
+    ],
+    "env": {
+      "STABLE_DIFFUSION_REPO": "https://github.com/w-e-w/stablediffusion.git"
+    },
+    "health": "/",
+    "ready_seconds": 1800
+  },
+  "models": {
+    "mode": "flags",
+    "flags": {
+      "checkpoints": "--ckpt-dir",
+      "loras": "--lora-dir",
+      "vae": "--vae-dir",
+      "embeddings": "--embeddings-dir"
+    },
+    "links": {
+      "checkpoints": "models/Stable-diffusion",
+      "loras": "models/Lora",
+      "vae": "models/VAE",
+      "embeddings": "embeddings"
+    }
+  },
+  "outputs": {
+    "mode": "junction",
+    "folder": "outputs"
+  },
+  "detect": {
+    "files": [
+      "launch.py",
+      "webui.py",
+      "modules",
+      "modules/dml"
+    ]
+  },
+  "name": "Automatic1111 (AMD)",
+  "blurb": "Automatic1111 for AMD graphics cards on Windows (DirectML or ZLUDA).",
+  "repo": "https://github.com/lshqqytiger/stable-diffusion-webui-amdgpu",
+  "ref": "v1.10.0-amd",
+  "license": "AGPL-3.0",
+  "torch": null,
+  "notes": "For AMD cards. Installs its own DirectML PyTorch into its own folder on first start. Not run on an AMD card yet."
+}

@@ -1,0 +1,59 @@
+{
+  "id": "wan2gp",
+  "kind": "generator",
+  "status": "untested",
+  "name": "Wan2GP",
+  "blurb": "Wan, Hunyuan, LTX and other video models on smaller cards.",
+  "repo": "https://github.com/deepbeepmeep/Wan2GP",
+  "ref": "58c475d3f6b97bc7d1cc31c12b58a9091423954c",
+  "license": "see LICENSE.txt in the repository",
+  "python": "3.11",
+  "torch": {
+    "cuda": [
+      "torch==2.10.0",
+      "torchvision==0.25.0",
+      "torchaudio==2.10.0",
+      "--index-url",
+      "https://download.pytorch.org/whl/cu130"
+    ],
+    "cpu": [
+      "torch==2.10.0",
+      "torchvision==0.25.0",
+      "torchaudio==2.10.0",
+      "--index-url",
+      "https://download.pytorch.org/whl/cpu"
+    ]
+  },
+  "install": [
+    {
+      "pip": [
+        "-r",
+        "requirements.txt"
+      ]
+    }
+  ],
+  "launch": {
+    "entry": "wgp.py",
+    "args": [
+      "--server-name",
+      "127.0.0.1",
+      "--server-port",
+      "{port}"
+    ],
+    "health": "/",
+    "ready_seconds": 900
+  },
+  "models": {
+    "mode": "none"
+  },
+  "outputs": {
+    "mode": "junction",
+    "folder": "outputs"
+  },
+  "detect": {
+    "files": [
+      "wgp.py",
+      "mmgp"
+    ]
+  }
+}

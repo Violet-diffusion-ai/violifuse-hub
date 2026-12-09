@@ -1,0 +1,72 @@
+{
+  "id": "reforge",
+  "kind": "generator",
+  "status": "untested",
+  "python": "3.10",
+  "venv": {
+    "seed": true
+  },
+  "install": [
+    {
+      "pip": [
+        "setuptools<70",
+        "wheel"
+      ]
+    },
+    {
+      "pip": [
+        "--no-build-isolation",
+        "https://github.com/openai/CLIP/archive/d50d76daa670286dd6cacf3bcd80b5e4823fc8e1.zip"
+      ]
+    }
+  ],
+  "launch": {
+    "entry": "launch.py",
+    "args": [
+      "--port",
+      "{port}",
+      "--skip-python-version-check",
+      "--no-download-sd-model"
+    ],
+    "env": {
+      "STABLE_DIFFUSION_REPO": "https://github.com/w-e-w/stablediffusion.git"
+    },
+    "health": "/",
+    "ready_seconds": 1800
+  },
+  "models": {
+    "mode": "flags",
+    "flags": {
+      "checkpoints": "--ckpt-dir",
+      "loras": "--lora-dir",
+      "vae": "--vae-dir",
+      "embeddings": "--embeddings-dir"
+    },
+    "links": {
+      "checkpoints": "models/Stable-diffusion",
+      "loras": "models/Lora",
+      "vae": "models/VAE",
+      "embeddings": "embeddings"
+    }
+  },
+  "outputs": {
+    "mode": "junction",
+    "folder": "outputs"
+  },
+  "detect": {
+    "files": [
+      "launch.py",
+      "webui.py",
+      "modules",
+      "ldm_patched",
+      "modules_forge"
+    ]
+  },
+  "name": "Stable Diffusion WebUI reForge",
+  "blurb": "A maintained continuation of Forge.",
+  "repo": "https://github.com/Panchovix/stable-diffusion-webui-reForge",
+  "ref": "c18909ea662bd724515a23067184a1fbe1563a26",
+  "license": "AGPL-3.0",
+  "torch": null,
+  "notes": "Installs the PyTorch it wants into its own folder on first start."
+}

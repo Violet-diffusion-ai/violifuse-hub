@@ -1,0 +1,83 @@
+{
+  "id": "automatic1111",
+  "kind": "generator",
+  "status": "tested",
+  "python": "3.10",
+  "venv": {
+    "seed": true
+  },
+  "install": [
+    {
+      "pip": [
+        "setuptools<70",
+        "wheel"
+      ]
+    },
+    {
+      "pip": [
+        "--no-build-isolation",
+        "https://github.com/openai/CLIP/archive/d50d76daa670286dd6cacf3bcd80b5e4823fc8e1.zip"
+      ]
+    }
+  ],
+  "launch": {
+    "entry": "launch.py",
+    "args": [
+      "--port",
+      "{port}",
+      "--skip-python-version-check",
+      "--no-download-sd-model"
+    ],
+    "env": {
+      "STABLE_DIFFUSION_REPO": "https://github.com/w-e-w/stablediffusion.git"
+    },
+    "health": "/",
+    "ready_seconds": 1800
+  },
+  "models": {
+    "mode": "flags",
+    "flags": {
+      "checkpoints": "--ckpt-dir",
+      "loras": "--lora-dir",
+      "vae": "--vae-dir",
+      "embeddings": "--embeddings-dir"
+    },
+    "links": {
+      "checkpoints": "models/Stable-diffusion",
+      "loras": "models/Lora",
+      "vae": "models/VAE",
+      "embeddings": "embeddings"
+    }
+  },
+  "outputs": {
+    "mode": "junction",
+    "folder": "outputs"
+  },
+  "detect": {
+    "files": [
+      "launch.py",
+      "webui.py",
+      "modules",
+      "javascript"
+    ]
+  },
+  "name": "Automatic1111",
+  "blurb": "The classic Stable Diffusion web interface.",
+  "repo": "https://github.com/AUTOMATIC1111/stable-diffusion-webui",
+  "ref": "v1.10.1",
+  "license": "AGPL-3.0",
+  "torch": {
+    "cuda": [
+      "torch==2.1.2",
+      "torchvision==0.16.2",
+      "--index-url",
+      "https://download.pytorch.org/whl/cu121"
+    ],
+    "cpu": [
+      "torch==2.1.2",
+      "torchvision==0.16.2",
+      "--index-url",
+      "https://download.pytorch.org/whl/cpu"
+    ]
+  }
+}

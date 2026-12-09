@@ -1,0 +1,41 @@
+{
+  "id": "ruined-fooocus",
+  "kind": "generator",
+  "status": "untested",
+  "name": "Ruined Fooocus",
+  "blurb": "Fooocus reworked, with many model families.",
+  "repo": "https://github.com/runew0lf/RuinedFooocus",
+  "ref": "a076b17f407e83175749665a38b2090e576f32a1",
+  "license": "GPL-3.0",
+  "python": "3.10",
+  "venv": {
+    "seed": true
+  },
+  "torch": null,
+  "install": [],
+  "launch": {
+    "entry": "launch.py",
+    "args": [
+      "--listen",
+      "127.0.0.1",
+      "--port",
+      "{port}"
+    ],
+    "health": "/",
+    "ready_seconds": 1800
+  },
+  "models": {
+    "mode": "none"
+  },
+  "outputs": {
+    "mode": "junction",
+    "folder": "outputs"
+  },
+  "notes": "Installs its own PyTorch and packages into its own folder on first start. Keeps its model folders in its own settings.",
+  "detect": {
+    "files": [
+      "launch.py",
+      "modules/shared_functions.py"
+    ]
+  }
+}

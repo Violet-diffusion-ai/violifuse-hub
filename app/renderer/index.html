@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>Violifuse Hub</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="launcher/violet-ui.css">
+</head>
+<body>
+<canvas id="neural" aria-hidden="true"></canvas>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 8l11 19L27 8" fill="none" stroke="#FF4FA3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26.5" cy="5.5" r="2.7" fill="#FFD23F"/><circle cx="6" cy="5" r="2" fill="#C77DFF"/></svg>
+      <div><div class="brand-name">Violifuse Hub</div><div class="brand-by">by VIOLINET Tech</div></div>
+    </div>
+    <nav id="nav" aria-label="Screens"></nav>
+    <div class="rail-foot" id="rail-foot"></div>
+  </aside>
+  <main class="stage">
+    <header class="topbar"><h1 id="screen-title"></h1><div class="topbar-sub" id="screen-sub"></div></header>
+    <div id="screen" class="screen"></div>
+    <iframe id="guardian" class="guardian" title="ComfyRAM Manager" hidden></iframe>
+    <section id="term" class="log" hidden>
+      <div class="row log-head"><strong id="term-title">Terminal</strong><span class="spacer"></span><button class="btn small" id="term-window">Open in a window</button><button class="btn small" id="term-stop" title="Stop the running command and start a fresh shell">Stop command</button><button class="btn small" id="term-close">Close</button></div>
+      <pre id="term-body"></pre>
+      <input type="text" id="term-input" class="mono" placeholder="type a command and press Enter" spellcheck="false" autocomplete="off">
+    </section>
+    <section id="log" class="log" hidden>
+      <div class="row log-head"><strong id="log-title">Log</strong><span class="spacer"></span><button class="btn small" id="log-close">Close</button></div>
+      <pre id="log-body"></pre>
+    </section>
+  </main>
+</div>
+<div id="launch" hidden></div>
+<div id="toasts" aria-live="polite"></div>
+<script src="launcher/violet-ui.js"></script>
+<script src="launcher/launch.js"></script>
+<script src="more.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

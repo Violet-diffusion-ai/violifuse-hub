@@ -1,0 +1,56 @@
+{
+  "id": "invokeai",
+  "kind": "generator",
+  "status": "tested",
+  "name": "InvokeAI",
+  "blurb": "A polished canvas and node interface for image generation.",
+  "repo": "https://github.com/invoke-ai/InvokeAI",
+  "ref": "v7.0.0",
+  "license": "Apache-2.0",
+  "pipOnly": true,
+  "python": "3.12",
+  "torch": {
+    "cuda": [
+      "invokeai[cuda]==7.0.0",
+      "--extra-index-url",
+      "https://download.pytorch.org/whl/cu130",
+      "--index-strategy",
+      "unsafe-best-match"
+    ],
+    "cpu": [
+      "invokeai[cpu]==7.0.0",
+      "--extra-index-url",
+      "https://download.pytorch.org/whl/cpu",
+      "--index-strategy",
+      "unsafe-best-match"
+    ]
+  },
+  "install": [],
+  "launch": {
+    "entry": "-c",
+    "args": [
+      "from invokeai.app.run_app import run_app; run_app()",
+      "--root",
+      "."
+    ],
+    "env": {
+      "INVOKEAI_HOST": "127.0.0.1",
+      "INVOKEAI_PORT": "{port}"
+    },
+    "health": "/",
+    "ready_seconds": 600
+  },
+  "models": {
+    "mode": "none"
+  },
+  "outputs": {
+    "mode": "none"
+  },
+  "notes": "Installed from its published package (with the CUDA 13.0 torch it pins: needs an NVIDIA driver from 580 on), not from source. Add model folders inside Invoke (Model Manager, Scan Folder).",
+  "detect": {
+    "files": [
+      "invokeai.yaml",
+      "databases"
+    ]
+  }
+}

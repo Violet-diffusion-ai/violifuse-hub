@@ -1,0 +1,69 @@
+{
+  "id": "swarmui",
+  "kind": "generator",
+  "status": "tested",
+  "name": "SwarmUI",
+  "blurb": "Modular web interface that drives ComfyUI.",
+  "repo": "https://github.com/mcmonkeyprojects/SwarmUI",
+  "ref": "0.9.8-Beta",
+  "license": "MIT",
+  "runtime": "dotnet",
+  "dotnet": "8.0",
+  "build": [
+    [
+      "build",
+      "src/SwarmUI.csproj",
+      "--configuration",
+      "Release",
+      "-o",
+      "src/bin/live_release"
+    ]
+  ],
+  "launch": {
+    "entry": "src/bin/live_release/SwarmUI.dll",
+    "args": [
+      "--launch_mode",
+      "none",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "{port}"
+    ],
+    "health": "/",
+    "ready_seconds": 300
+  },
+  "config": {
+    "format": "fds",
+    "file": "Data/Settings.fds",
+    "set": {
+      "IsInstalled": "true",
+      "InstallDate": "{today}",
+      "InstallVersion": "Violifuse"
+    }
+  },
+  "models": {
+    "mode": "config",
+    "root": "Paths.ModelRoot",
+    "value": "name",
+    "keys": {
+      "checkpoints": "Paths.SDModelFolder",
+      "loras": "Paths.SDLoraFolder",
+      "vae": "Paths.SDVAEFolder",
+      "embeddings": "Paths.SDEmbeddingFolder",
+      "controlnet": "Paths.SDControlNetsFolder",
+      "clip": "Paths.SDClipFolder",
+      "clip_vision": "Paths.SDClipVisionFolder"
+    }
+  },
+  "outputs": {
+    "mode": "config",
+    "key": "Paths.OutputPath"
+  },
+  "notes": "Built with a private .NET 8 SDK in the Hub's runtimes folder. Add a ComfyUI backend in SwarmUI (Server, Backends) to generate.",
+  "detect": {
+    "files": [
+      "launch-windows.bat",
+      "src/SwarmUI.csproj"
+    ]
+  }
+}

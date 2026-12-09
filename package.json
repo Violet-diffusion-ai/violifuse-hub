@@ -1,0 +1,82 @@
+{
+  "name": "violifuse-hub",
+  "version": "0.1.0",
+  "description": "Violifuse Hub by VIOLINET Tech: install, start and look after every image app, with one model folder and one pictures folder.",
+  "author": "VIOLINET Tech",
+  "license": "MIT",
+  "private": true,
+  "main": "app/main.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test engine/hub.test.mjs engine/ingest.test.mjs engine/library.test.mjs engine/extension.test.mjs engine/share.test.mjs engine/remote.test.mjs engine/lifecycle.test.mjs engine/readiness.test.mjs engine/runtime.test.mjs engine/pinokio.test.mjs engine/pngtext.test.mjs engine/manage.test.mjs engine/more.test.mjs engine/flags.test.mjs shared/ports.test.mjs shared/profiles.test.mjs shared/fit.test.mjs shared/detect-stability-matrix.test.mjs",
+    "extension": "node tools/build-extension.mjs",
+    "cli": "node engine/cli.mjs",
+    "build:launcher": "node launcher/build.mjs",
+    "launch": "node launcher/launcher.mjs",
+    "package:win": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^44.0.0",
+    "electron-builder": "^26.18.0"
+  },
+  "violinet": {
+    "hub": [
+      "VNet Setup Hub"
+    ],
+    "os": [
+      "VIOLINET OS"
+    ],
+    "account": "VIOLINET Tech sign-in, optional (Settings > Account)",
+    "credits": "no action spends credits yet; the platform has no spend endpoint"
+  },
+  "build": {
+    "appId": "ai.violinettech.violifusehub",
+    "productName": "Violifuse Hub",
+    "copyright": "VIOLINET Tech",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "app/**",
+      "engine/**",
+      "shared/**",
+      "recipes/**",
+      "comfyram/**",
+      "README.md",
+      "extension/**",
+      "package.json",
+      "LICENSE",
+      "!**/*.test.mjs"
+    ],
+    "asarUnpack": [
+      "comfyram/scripts/**"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Violifuse Hub",
+      "artifactName": "Violifuse-Hub-Setup-${version}.exe",
+      "include": "build/installer.nsh",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico"
+    }
+  }
+}

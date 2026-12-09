@@ -1,0 +1,79 @@
+{
+  "id": "cogstudio",
+  "name": "CogStudio (CogVideo)",
+  "kind": "pinokio",
+  "status": "untested",
+  "blurb": "Text, image and video to video with CogVideo, in under 10 GB of graphics memory. NVIDIA only.",
+  "repo": "https://github.com/pinokiofactory/cogstudio",
+  "ref": "7dfb014a636513c5b42de070c43e285c9bf7cce7",
+  "subdir": "app/inference/gradio_composite_demo",
+  "clones": [
+    {
+      "repo": "https://github.com/THUDM/CogVideo",
+      "ref": "7a1af7154511e0ce4e4be8d62faa8c5e5a3532d2",
+      "dest": "app"
+    }
+  ],
+  "copies": [
+    {
+      "from": "cogstudio.py",
+      "to": "app/inference/gradio_composite_demo/cogstudio.py"
+    }
+  ],
+  "license": "Apache-2.0",
+  "python": "3.10",
+  "torch": {
+    "cuda": [
+      [
+        "torch==2.7.0",
+        "torchvision==0.22.0",
+        "torchaudio==2.7.0",
+        "--index-url",
+        "https://download.pytorch.org/whl/cu128",
+        "--force-reinstall",
+        "--no-deps"
+      ]
+    ],
+    "cpu": []
+  },
+  "torchAfter": true,
+  "install": [
+    {
+      "pip": [
+        "-r",
+        "requirements.txt"
+      ],
+      "cwd": "app/inference/gradio_composite_demo"
+    },
+    {
+      "pip": [
+        "-r",
+        "requirements.txt"
+      ],
+      "cwd": "."
+    }
+  ],
+  "launch": {
+    "entry": "cogstudio.py",
+    "args": [],
+    "env": {
+      "PYTORCH_ENABLE_MPS_FALLBACK": "1",
+      "GRADIO_SERVER_PORT": "{port}",
+      "GRADIO_SERVER_NAME": "127.0.0.1"
+    },
+    "health": "/",
+    "ready_seconds": 900
+  },
+  "models": {
+    "mode": "none"
+  },
+  "outputs": {
+    "mode": "none"
+  },
+  "source": {
+    "pinokio": "https://github.com/pinokiofactory/cogstudio",
+    "commit": "7dfb014a636513c5b42de070c43e285c9bf7cce7",
+    "app": "https://github.com/THUDM/CogVideo"
+  },
+  "notes": "Converted from a Pinokio app: runs on the Hub's own Python and package cache, without Pinokio, Conda or Node. Downloads its own model files on first start."
+}

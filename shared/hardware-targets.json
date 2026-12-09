@@ -1,0 +1,47 @@
+{
+  "_": "The two machines every model choice is checked against, because they are the two ends of what most users have: a consumer floor (RTX 3060, 12 GB) and an enthusiast ceiling (RTX 4080 SUPER, 16 GB). Rule (owner, 2026-10-12): whenever a model, quantisation or file is added to an app, run it through fit.mjs against both before calling it supported. Facts here are read from the machines or from violet-dev/docs; anything not verified says so.",
+  "targets": [
+    {
+      "id": "rtx3060-12gb",
+      "label": "Main PC, RTX 3060 (consumer floor)",
+      "vendor": "nvidia",
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "arch": "Ampere (sm_86)",
+      "vramGB": 12,
+      "ramGB": 32,
+      "cpu": "Intel Core, 8th generation (Family 6 Model 158)",
+      "os": "Windows 10",
+      "fp8": false,
+      "int8": true,
+      "bf16": true,
+      "verified": "2026-10-12: nvidia-smi and comfy-mcp server_info on this PC"
+    },
+    {
+      "id": "rtx4080s-16gb",
+      "label": "Second PC (VIOLET-AI), RTX 4080 SUPER (enthusiast ceiling)",
+      "vendor": "nvidia",
+      "gpu": "NVIDIA GeForce RTX 4080 SUPER",
+      "arch": "Ada (sm_89)",
+      "vramGB": 16,
+      "ramGB": null,
+      "cpu": null,
+      "os": "Windows",
+      "fp8": true,
+      "int8": true,
+      "bf16": true,
+      "verified": "VRAM and architecture from the maintainer notes. System RAM and CPU not verified: the PC did not answer over SSH on 2026-10-12. Fill them in."
+    }
+  ],
+  "notTestedYet": [
+    {
+      "id": "amd-rocm-or-directml",
+      "why": "Most non-NVIDIA users. No AMD card is available to test. NVIDIA-only paths (CUDA kernels, comfy-kitchen's int8 and W4A8 layouts, fp8 tensor cores, nvfp4) must not be the only way to run a model. GGUF through ComfyUI-GGUF is the portable route, and ROCm (Linux) or DirectML (Windows) must be tried before an app claims AMD support. FSR is an upscaler, not a compute backend; it does not make a diffusion model run on AMD.",
+      "blocks": "release 1 or 2, per the platform rule in CLAUDE.md"
+    },
+    {
+      "id": "linux",
+      "why": "Every standalone app and OS needs Windows and Linux builds before release 1 or 2. Installer, launcher, paths, ports and model folders must work on both.",
+      "blocks": "release 1 or 2, per the platform rule in CLAUDE.md"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "onetrainer",
+  "kind": "trainer",
+  "status": "tested",
+  "name": "OneTrainer",
+  "blurb": "Train LoRAs and fine-tunes for many model families. Opens its own window.",
+  "repo": "https://github.com/Nerogar/OneTrainer",
+  "ref": "3950b47f0336709b7dc08faf95c8c7943049b5d6",
+  "license": "AGPL-3.0",
+  "python": "3.12",
+  "torch": null,
+  "install": [
+    {
+      "pip": [
+        "-r",
+        "requirements-cuda.txt",
+        "--index-strategy",
+        "unsafe-best-match"
+      ],
+      "torch": "cuda"
+    },
+    {
+      "pip": [
+        "-r",
+        "requirements-default.txt",
+        "--index-strategy",
+        "unsafe-best-match"
+      ],
+      "torch": "cpu"
+    }
+  ],
+  "launch": {
+    "entry": "scripts/train_ui.py",
+    "args": [],
+    "health": null
+  },
+  "models": {
+    "mode": "none"
+  },
+  "outputs": {
+    "mode": "none"
+  },
+  "detect": {
+    "files": [
+      "scripts/train_ui.py",
+      "modules"
+    ]
+  }
+}

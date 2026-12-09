@@ -1,0 +1,54 @@
+{
+  "id": "sdnext",
+  "kind": "generator",
+  "status": "tested",
+  "name": "SD.Next",
+  "blurb": "All-in-one web interface for many model families.",
+  "repo": "https://github.com/vladmandic/sdnext",
+  "ref": "4e96b314f91591d9912da7403c56fb6562de3f56",
+  "license": "Apache-2.0",
+  "submodules": true,
+  "python": "3.12",
+  "venv": {
+    "seed": true
+  },
+  "torch": null,
+  "install": [],
+  "launch": {
+    "entry": "launch.py",
+    "args": [
+      "--port",
+      "{port}",
+      "--uv",
+      "--skip-git"
+    ],
+    "health": "/",
+    "ready_seconds": 1800
+  },
+  "models": {
+    "mode": "config",
+    "keys": {
+      "checkpoints": "ckpt_dir",
+      "loras": "lora_dir",
+      "vae": "vae_dir",
+      "embeddings": "embeddings_dir"
+    }
+  },
+  "outputs": {
+    "mode": "config",
+    "key": "outdir_samples"
+  },
+  "notes": "Installs the PyTorch it wants on first start, with uv into its own folder.",
+  "detect": {
+    "files": [
+      "launch.py",
+      "installer.py",
+      "modules",
+      "extensions-builtin"
+    ]
+  },
+  "config": {
+    "format": "json",
+    "file": "config.json"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "fooocus-mre",
+  "kind": "generator",
+  "status": "untested",
+  "python": "3.10",
+  "torch": {
+    "cuda": [
+      "torch==2.1.0",
+      "torchvision==0.16.0",
+      "--index-url",
+      "https://download.pytorch.org/whl/cu121"
+    ],
+    "cpu": [
+      "torch==2.1.0",
+      "torchvision==0.16.0",
+      "--index-url",
+      "https://download.pytorch.org/whl/cpu"
+    ]
+  },
+  "install": [
+    {
+      "pip": [
+        "-r",
+        "requirements_versions.txt"
+      ]
+    }
+  ],
+  "launch": {
+    "entry": "launch.py",
+    "args": [
+      "--listen",
+      "127.0.0.1",
+      "--port",
+      "{port}"
+    ],
+    "health": "/",
+    "ready_seconds": 1800
+  },
+  "models": {
+    "mode": "none"
+  },
+  "outputs": {
+    "mode": "junction",
+    "folder": "outputs"
+  },
+  "detect": {
+    "files": [
+      "launch.py",
+      "entry_with_update.py",
+      "modules"
+    ]
+  },
+  "name": "Fooocus MRE",
+  "blurb": "Fooocus with more controls (MoonRide Edition).",
+  "repo": "https://github.com/MoonRide303/Fooocus-MRE",
+  "ref": "v2.0.78.5",
+  "license": "GPL-3.0",
+  "notes": "Keeps its model folders in its own settings; the Hub does not set them yet."
+}

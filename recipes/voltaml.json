@@ -1,0 +1,39 @@
+{
+  "id": "voltaml",
+  "kind": "generator",
+  "status": "untested",
+  "name": "VoltaML",
+  "blurb": "Fast Stable Diffusion web interface.",
+  "repo": "https://github.com/VoltaML/voltaML-fast-stable-diffusion",
+  "ref": "v0.6.0",
+  "license": "GPL-3.0",
+  "python": "3.10",
+  "venv": {
+    "seed": true
+  },
+  "torch": null,
+  "install": [],
+  "launch": {
+    "entry": "main.py",
+    "args": [
+      "--port",
+      "{port}"
+    ],
+    "health": "/",
+    "ready_seconds": 1800
+  },
+  "models": {
+    "mode": "none"
+  },
+  "outputs": {
+    "mode": "none"
+  },
+  "notes": "No longer updated (last change June 2024). Installs its own packages on first start.",
+  "detect": {
+    "files": [
+      "main.py",
+      "core",
+      "frontend"
+    ]
+  }
+}

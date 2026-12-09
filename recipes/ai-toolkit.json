@@ -1,0 +1,64 @@
+{
+  "id": "ai-toolkit",
+  "kind": "trainer",
+  "status": "tested",
+  "name": "AI-Toolkit",
+  "blurb": "Ostris' LoRA trainer: Flux and newer models. This is its simple Python page; the full UI needs Node.js.",
+  "repo": "https://github.com/ostris/ai-toolkit",
+  "ref": "ec09236497a08c2b669c02e9abc314c6d5918627",
+  "license": "MIT",
+  "python": "3.12",
+  "torch": {
+    "cuda": [
+      "torch==2.13.0",
+      "torchvision==0.28.0",
+      "torchaudio==2.11.0",
+      "--index-url",
+      "https://download.pytorch.org/whl/cu130"
+    ],
+    "cpu": [
+      "torch==2.13.0",
+      "torchvision==0.28.0",
+      "torchaudio==2.11.0",
+      "--index-url",
+      "https://download.pytorch.org/whl/cpu"
+    ]
+  },
+  "install": [
+    {
+      "pip": [
+        "-r",
+        "requirements.txt"
+      ]
+    },
+    {
+      "pip": [
+        "gradio<6"
+      ]
+    }
+  ],
+  "launch": {
+    "entry": "-c",
+    "args": [
+      "import runpy,gradio as gr;o=gr.Blocks.launch;gr.Blocks.launch=lambda s,*a,**k:o(s,*a,**{**k,'share':False,'server_name':'127.0.0.1'});runpy.run_path('flux_train_ui.py',run_name='__main__')"
+    ],
+    "health": "/",
+    "ready_seconds": 900,
+    "env": {
+      "GRADIO_SERVER_PORT": "{port}"
+    }
+  },
+  "models": {
+    "mode": "none"
+  },
+  "outputs": {
+    "mode": "none"
+  },
+  "detect": {
+    "files": [
+      "run.py",
+      "flux_train_ui.py",
+      "toolkit"
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "id": "forge-neo",
+  "kind": "generator",
+  "status": "tested",
+  "name": "Forge Neo",
+  "blurb": "Forge kept current, with the newer image and video models.",
+  "repo": "https://github.com/Haoming02/sd-webui-forge-classic",
+  "ref": "3e6168c3ccf13c5dd66efd31570ee3f4313f2eb4",
+  "license": "AGPL-3.0",
+  "python": "3.13",
+  "venv": {
+    "seed": true
+  },
+  "torch": {
+    "cuda": [
+      "torch==2.14.0",
+      "torchvision==0.29.0",
+      "--index-url",
+      "https://download.pytorch.org/whl/cu130"
+    ],
+    "cpu": [
+      "torch==2.14.0",
+      "torchvision==0.29.0",
+      "--index-url",
+      "https://download.pytorch.org/whl/cpu"
+    ]
+  },
+  "install": [
+    {
+      "pip": [
+        "setuptools",
+        "wheel"
+      ]
+    },
+    {
+      "pip": [
+        "-r",
+        "requirements.txt"
+      ]
+    }
+  ],
+  "launch": {
+    "entry": "launch.py",
+    "args": [
+      "--port",
+      "{port}",
+      "--skip-python-version-check"
+    ],
+    "health": "/",
+    "ready_seconds": 1800
+  },
+  "models": {
+    "mode": "flags",
+    "flags": {
+      "checkpoints": "--ckpt-dirs",
+      "loras": "--lora-dirs",
+      "vae": "--vae-dirs",
+      "embeddings": "--embeddings-dir"
+    },
+    "links": {
+      "checkpoints": "models/Stable-diffusion",
+      "loras": "models/Lora",
+      "vae": "models/VAE"
+    }
+  },
+  "outputs": {
+    "mode": "junction",
+    "folder": "output"
+  },
+  "detect": {
+    "files": [
+      "launch.py",
+      "webui.py",
+      "modules",
+      "backend",
+      "modules_forge",
+      "download_configs.py"
+    ]
+  }
+}

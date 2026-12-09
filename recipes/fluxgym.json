@@ -1,0 +1,72 @@
+{
+  "id": "fluxgym",
+  "kind": "trainer",
+  "status": "tested",
+  "name": "FluxGym",
+  "blurb": "Simple Flux LoRA training.",
+  "repo": "https://github.com/cocktailpeanut/fluxgym",
+  "ref": "0667073462fc226f2bf09c7d20b9eb99401de188",
+  "license": "MIT",
+  "clones": [
+    {
+      "repo": "https://github.com/kohya-ss/sd-scripts",
+      "ref": "sd3",
+      "dest": "sd-scripts"
+    }
+  ],
+  "python": "3.10",
+  "torch": {
+    "cuda": [
+      "torch",
+      "torchvision",
+      "torchaudio",
+      "--index-url",
+      "https://download.pytorch.org/whl/cu121"
+    ],
+    "cpu": [
+      "torch",
+      "torchvision",
+      "torchaudio",
+      "--index-url",
+      "https://download.pytorch.org/whl/cpu"
+    ]
+  },
+  "install": [
+    {
+      "pip": [
+        "-r",
+        "requirements.txt"
+      ],
+      "cwd": "sd-scripts"
+    },
+    {
+      "pip": [
+        "-r",
+        "requirements.txt"
+      ]
+    }
+  ],
+  "launch": {
+    "entry": "app.py",
+    "args": [],
+    "env": {
+      "GRADIO_SERVER_PORT": "{port}",
+      "GRADIO_SERVER_NAME": "127.0.0.1"
+    },
+    "health": "/",
+    "ready_seconds": 600
+  },
+  "models": {
+    "mode": "none"
+  },
+  "outputs": {
+    "mode": "none"
+  },
+  "detect": {
+    "files": [
+      "app.py",
+      "sd-scripts",
+      "models.yaml"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "sdfx",
+  "kind": "generator",
+  "status": "unsupported",
+  "name": "SDFX",
+  "blurb": "A web interface built over ComfyUI.",
+  "repo": "https://github.com/sdfxai/sdfx",
+  "ref": "f63c7b85ab2e544b3b4636988c214d04491f7dee",
+  "license": "AGPL-3.0",
+  "python": null,
+  "torch": null,
+  "install": [],
+  "launch": null,
+  "models": {
+    "mode": "none"
+  },
+  "outputs": {
+    "mode": "none"
+  },
+  "notes": "Needs Node.js and npm to build its interface, and installs a ComfyUI of its own. The Hub does not add Node for apps.",
+  "detect": {
+    "files": [
+      "setup.py",
+      "sdfx.config.json"
+    ]
+  }
+}

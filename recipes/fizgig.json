@@ -1,0 +1,47 @@
+{
+  "id": "fizgig",
+  "kind": "trainer",
+  "status": "tested",
+  "name": "Fizgig",
+  "blurb": "LoRA trainer for Flux.2 Klein, Krea 2, MiniMax H3 and more.",
+  "repo": "https://github.com/shootthesound/Fizgig",
+  "ref": "v9.9.3",
+  "license": "Apache-2.0",
+  "python": "3.12",
+  "torch": null,
+  "install": [
+    {
+      "pip": [
+        "-r",
+        "requirements.txt",
+        "--index-strategy",
+        "unsafe-best-match"
+      ]
+    }
+  ],
+  "launch": {
+    "entry": "fizgig.py",
+    "args": [
+      "--web",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "{port}"
+    ],
+    "health": "/",
+    "ready_seconds": 300
+  },
+  "models": {
+    "mode": "none"
+  },
+  "outputs": {
+    "mode": "none"
+  },
+  "notes": "NVIDIA cards with a CUDA 13 driver (580 or newer).",
+  "detect": {
+    "files": [
+      "fizgig.py",
+      "install_fizgig.py"
+    ]
+  }
+}

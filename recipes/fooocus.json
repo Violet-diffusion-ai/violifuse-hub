@@ -1,0 +1,77 @@
+{
+  "id": "fooocus",
+  "kind": "generator",
+  "status": "tested",
+  "python": "3.10",
+  "torch": {
+    "cuda": [
+      "torch==2.1.0",
+      "torchvision==0.16.0",
+      "--index-url",
+      "https://download.pytorch.org/whl/cu121"
+    ],
+    "cpu": [
+      "torch==2.1.0",
+      "torchvision==0.16.0",
+      "--index-url",
+      "https://download.pytorch.org/whl/cpu"
+    ]
+  },
+  "install": [
+    {
+      "pip": [
+        "-r",
+        "requirements_versions.txt"
+      ]
+    },
+    {
+      "pip": [
+        "fastapi==0.115.12"
+      ]
+    }
+  ],
+  "launch": {
+    "entry": "launch.py",
+    "args": [
+      "--listen",
+      "127.0.0.1",
+      "--port",
+      "{port}",
+      "--disable-preset-download"
+    ],
+    "health": "/",
+    "ready_seconds": 1800
+  },
+  "config": {
+    "format": "json",
+    "file": "config.txt"
+  },
+  "models": {
+    "mode": "config",
+    "keys": {
+      "checkpoints": "path_checkpoints",
+      "loras": "path_loras",
+      "embeddings": "path_embeddings",
+      "vae": "path_vae",
+      "controlnet": "path_controlnet",
+      "upscale_models": "path_upscale_models",
+      "clip_vision": "path_clip_vision"
+    }
+  },
+  "outputs": {
+    "mode": "config",
+    "key": "path_outputs"
+  },
+  "detect": {
+    "files": [
+      "launch.py",
+      "entry_with_update.py",
+      "modules"
+    ]
+  },
+  "name": "Fooocus",
+  "blurb": "Prompt-first image generation with few settings.",
+  "repo": "https://github.com/lllyasviel/Fooocus",
+  "ref": "v2.5.5",
+  "license": "GPL-3.0"
+}

@@ -1,0 +1,7 @@
+{
+  "_": "Shared minors guard. A floor, not a guarantee: obvious minor-coded terms stop a request while adult mode is on. It is not a setting. Edit here, then run node kit/sync-guard.mjs (copies into idea-lab and the solar-vd Prompter). Rule: docs/ADULT-MODE.md.",
+  "version": 1,
+  "flags": "i",
+  "pattern": "\\b(child|children|kid|kids|toddler|baby|infant|underage|under-age|underaged|minor|minors|preteen|pre-teen|tween|tweens|teen|teens|teenage|teenager|teenagers|loli|lolicon|shota|shotacon|schoolgirl|schoolgirls|schoolboy|schoolboys|school girl|school boy|high ?school(?:er)?|jailbait|(?:[0-9]|1[0-7])[ -]?(?:yo|y/o|years?[ -]old|yrs?[ -]old))\\b",
+  "message": "Blocked: the request mentions a minor or a minor-coded term. Adult mode only depicts adults, and this check cannot be turned off."
+}
